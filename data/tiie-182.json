@@ -1387,6 +1387,7 @@
     {"date":"2026-11-27","value":"6.7234","dof":{"date":"2026-11-27","note":5805539},"checked":true,"origin":"dof","remark":"SIDOF devolvió 6.3800 y 6.7234; se usa el valor de la nota del DOF."},
     {"date":"2026-11-30","value":"6.7234","dof":{"date":"2026-11-30","note":5805867},"checked":true},
     {"date":"2026-12-01","value":"6.7957","dof":{"date":"2026-12-01","note":5806142},"checked":true},
-    {"date":"2026-12-02","value":"6.7957","dof":{"date":"2026-12-02","note":5806353},"checked":true}
+    {"date":"2026-12-02","value":"6.7957","dof":{"date":"2026-12-02","note":5806353},"checked":true},
+    {"date":"2026-12-03","value":"6.6408","dof":{"date":"2026-12-03","note":5806477},"checked":true}
   ]
 }
