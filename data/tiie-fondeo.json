@@ -1733,6 +1733,7 @@
     {"date":"2026-12-02","value":"6.45","dof":{"date":"2026-12-02","note":5806354},"checked":true},
     {"date":"2026-12-03","value":"6.30","dof":{"date":"2026-12-03","note":5806478},"checked":true},
     {"date":"2026-12-04","value":"6.26","dof":{"date":"2026-12-04","note":5806645},"checked":true},
-    {"date":"2026-12-07","value":"6.20","dof":{"date":"2026-12-07","note":5806812},"checked":true}
+    {"date":"2026-12-07","value":"6.20","dof":{"date":"2026-12-07","note":5806812},"checked":true},
+    {"date":"2026-12-08","value":"6.08","dof":{"date":"2026-12-08","note":5806939},"checked":true}
   ]
 }
