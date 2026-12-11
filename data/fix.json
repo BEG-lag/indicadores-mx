@@ -8811,6 +8811,7 @@
     {"date":"2026-12-07","value":"19.7427","dof":{"date":"2026-12-07","note":5806810},"checked":true},
     {"date":"2026-12-08","value":"19.8195","dof":{"date":"2026-12-08","note":5806937},"checked":true},
     {"date":"2026-12-09","value":"19.9158","dof":{"date":"2026-12-09","note":5807152},"checked":true},
-    {"date":"2026-12-10","value":"19.7590","dof":{"date":"2026-12-10","note":5807257},"checked":true}
+    {"date":"2026-12-10","value":"19.7590","dof":{"date":"2026-12-10","note":5807257},"checked":true},
+    {"date":"2026-12-11","value":"19.8703","dof":{"date":"2026-12-11","note":5807433},"checked":true}
   ]
 }
