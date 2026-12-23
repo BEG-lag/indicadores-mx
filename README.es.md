@@ -93,7 +93,7 @@ una promesa: se pueden agregar campos, nunca renombrarlos ni quitarlos.
 | Ruta | Qué contiene |
 | --- | --- |
 | `v1/index.json` | Catálogo: cada serie con nombre (es, en), unidad, qué significa su `date`, fundamento legal, cobertura, último valor, fuentes y rutas. |
-| `v1/{serie}/latest.json` | El valor más reciente y el anterior. |
+| `v1/{serie}/latest.json` | El valor más reciente y el anterior. Los salarios mínimos y la UMA se publican antes de entrar en vigor: compara `date` con hoy. |
 | `v1/{serie}/{AAAA}.json` | Todos los valores de un año. |
 | `v1/{serie}/{AAAA-MM-DD}.json` | Un día, en las series diarias. Un día sin publicación (fin de semana, día inhábil) da 404: toma el archivo del año y el último valor en o antes de la fecha. |
 | `v1/{serie}/{AAAA-MM}.json` | Un mes, en el INPC y la inflación. |
