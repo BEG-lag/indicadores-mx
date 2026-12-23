@@ -90,7 +90,7 @@ promise: fields may be added, never renamed or removed.
 | Path | Contents |
 | --- | --- |
 | `v1/index.json` | Catalog: every series with names (es, en), unit, what its `date` means, legal basis, coverage, latest value, sources and endpoints. |
-| `v1/{series}/latest.json` | The most recent value and the previous one. |
+| `v1/{series}/latest.json` | The most recent value and the previous one. Minimum wages and UMA are published before they come into force: compare `date` with today. |
 | `v1/{series}/{YYYY}.json` | Every value of one calendar year. |
 | `v1/{series}/{YYYY-MM-DD}.json` | One day, for daily series. A day with no publication (weekend, holiday) is a 404: take the year file and the last value on or before the date. |
 | `v1/{series}/{YYYY-MM}.json` | One month, for the INPC and inflation. |

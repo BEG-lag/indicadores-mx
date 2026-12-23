@@ -20,7 +20,7 @@ const T = {
     api_title: "API estática", api_sub: "Archivos JSON y CSV servidos por GitHub Pages, versionados en <code>/v1</code>, con <code>Access-Control-Allow-Origin: *</code>. Sin cuenta, sin token, sin límite publicado más allá del de GitHub Pages.",
     path: "Ruta", what: "Qué contiene",
     ep_index: "Catálogo: series, unidades, qué significa cada fecha, cobertura, último valor y fuentes.",
-    ep_latest: "El valor más reciente y el anterior.", ep_year: "Todos los valores de un año.",
+    ep_latest: "El valor más reciente y el anterior. En salarios mínimos y UMA puede regir a futuro: revisa date.", ep_year: "Todos los valores de un año.",
     ep_day: "Un día (series diarias). Si ese día no hubo publicación, la respuesta es 404: consulta el año.",
     ep_month: "Un mes (INPC e inflación).", ep_all: "La serie completa, con fuente de cada valor.",
     ep_compact: "Fechas y valores en dos arreglos, para gráficas.", ep_schema: "JSON Schema de cada archivo.",
@@ -32,7 +32,7 @@ const T = {
     licenses: "Código bajo licencia MIT. Datos en el dominio público (CC0 1.0). Sin analítica ni cookies. Fuentes tipográficas autoalojadas (SIL OFL 1.1).",
     fresh: (d, n, s) => `Datos al <b>${d}</b> · <b>${n}</b> valores en <b>${s}</b> series`,
     dof: "Nota del DOF", source: "Fuente", checked: "Comparado con el texto de la nota del DOF", not_checked: "Valor del SIDOF, sin comparar con la nota",
-    vs_prev: "vs. anterior", monthly: "mensual", annual: "anual", zlfn: "Frontera Norte", in_force: "vigente desde",
+    vs_prev: "vs. anterior", monthly: "mensual", annual: "anual", zlfn: "Frontera Norte", in_force: "vigente desde", from: "desde",
     status: "Estatus", coverage: "Cobertura", count: "Valores", with_note: "Con nota DOF", verified: "Verificados",
     ids: "Series:", lang_btn: "EN", lang_label: "Switch to English",
     caption: (name, n, a, b) => `${name}: ${n} valores del ${a} al ${b}.`,
@@ -58,7 +58,7 @@ const T = {
     api_title: "Static API", api_sub: "JSON and CSV files served by GitHub Pages, versioned under <code>/v1</code>, with <code>Access-Control-Allow-Origin: *</code>. No account, no token, no limit beyond GitHub Pages' own.",
     path: "Path", what: "Contents",
     ep_index: "Catalog: series, units, what each date means, coverage, latest value and sources.",
-    ep_latest: "The most recent value and the previous one.", ep_year: "Every value of one year.",
+    ep_latest: "The most recent value and the previous one. Minimum wages and UMA may not be in force yet: check date.", ep_year: "Every value of one year.",
     ep_day: "One day (daily series). If nothing was published that day the answer is 404: query the year.",
     ep_month: "One month (INPC and inflation).", ep_all: "The whole series, with the source of each value.",
     ep_compact: "Dates and values as two arrays, for charts.", ep_schema: "JSON Schema of every file.",
@@ -70,7 +70,7 @@ const T = {
     licenses: "Code under the MIT License. Data in the public domain (CC0 1.0). No analytics, no cookies. Self-hosted fonts (SIL OFL 1.1).",
     fresh: (d, n, s) => `Data as of <b>${d}</b> · <b>${n}</b> values in <b>${s}</b> series`,
     dof: "DOF note", source: "Source", checked: "Compared with the text of the DOF note", not_checked: "SIDOF value, not compared with the note",
-    vs_prev: "vs. previous", monthly: "monthly", annual: "annual", zlfn: "Northern Border", in_force: "in force since",
+    vs_prev: "vs. previous", monthly: "monthly", annual: "annual", zlfn: "Northern Border", in_force: "in force since", from: "from",
     status: "Status", coverage: "Coverage", count: "Values", with_note: "With DOF note", verified: "Verified",
     ids: "Series:", lang_btn: "ES", lang_label: "Cambiar a español",
     caption: (name, n, a, b) => `${name}: ${n} values from ${a} to ${b}.`,
@@ -120,6 +120,16 @@ async function getJson(path) {
   const r = await fetch(path);
   if (!r.ok) throw new Error(`${r.status} ${path}`);
   return r.json();
+}
+
+// Minimum wages and UMA are published before they come into force: the cards show the
+// value in force today in Mexico, and announce the next one.
+const todayInMexico = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+
+function inForce(observations, today) {
+  let i = observations.length - 1;
+  while (i > 0 && observations[i].date > today) i -= 1;
+  return { ...observations[i], previous: observations[i - 1], next: observations[i + 1] };
 }
 
 async function compact(id) {
@@ -188,7 +198,7 @@ function delta(entry, latest, previous) {
   return `<span class="delta ${cls}" title="${esc(t("vs_prev"))}">${arrow} ${amount}</span>`;
 }
 
-function cardHtml(entry, latest) {
+function cardHtml(entry, latest, extras) {
   const src = latest.source || {};
   const ok = src.checked ? `<span class="ok" title="${esc(t("checked"))}" aria-label="${esc(t("checked"))}">✓</span>` : "";
   const link = src.url ? `<a class="src" href="${esc(src.url)}">${esc(src.dof_note ? t("dof") : t("source"))} ↗</a>` : "";
@@ -198,12 +208,14 @@ function cardHtml(entry, latest) {
       const e = state.series[id];
       if (!e) return "";
       const label = id === "inflacion-mensual" ? t("monthly") : id === "salario-minimo-zlfn" ? t("zlfn") : id === "uma-mensual" ? t("monthly") : t("annual");
-      return `<span>${esc(label)} <b>${esc(fmtValue(e, e.latest.value))}</b></span>`;
+      const value = extras[id] ? extras[id].value : e.latest.value;
+      return `<span>${esc(label)} <b>${esc(fmtValue(e, value))}</b></span>`;
     })
     .filter(Boolean)
     .join(" · ");
   let when = entry.kind === "step" ? `${t("in_force")} ${fmtDate(latest.date)}` : fmtDate(latest.date);
   if (entry.id === "udis" && latest.date < entry.coverage.last) when += ` · ${t("published_until")} ${fmtDate(entry.coverage.last)}`;
+  if (latest.next) when += ` · ${fmtValue(entry, latest.next.value)} ${t("from")} ${fmtDate(latest.next.date)}`;
   return `
     <article class="card" aria-labelledby="card-${entry.id}">
       <div class="label"><span id="card-${entry.id}">${esc(entry.short[state.lang])}</span>${ok}</div>
@@ -223,10 +235,14 @@ async function renderCards() {
     if (id === "udis" && entry.coverage.first <= today && today < entry.coverage.last) return `${API}/udis/${today}.json`;
     return `${API}/${id}/latest.json`;
   };
-  const latest = await Promise.all(
-    CARD_IDS.filter((id) => state.series[id]).map((id) => getJson(path(id)).then((l) => [id, l]).catch(() => null)),
-  );
-  host.innerHTML = latest.filter(Boolean).map(([id, l]) => cardHtml(state.series[id], l)).join("");
+  const load = (id) => (state.series[id].kind === "step"
+    ? getJson(`${API}/${id}/all.json`).then((a) => inForce(a.observations, todayInMexico()))
+    : getJson(path(id)));
+  const loadAll = (ids) => Promise.all(ids.filter((id) => state.series[id]).map((id) => load(id).then((l) => [id, l]).catch(() => null)));
+  const steps = Object.values(EXTRA).flat().filter((id) => state.series[id] && state.series[id].kind === "step");
+  const [latest, extraList] = await Promise.all([loadAll(CARD_IDS), loadAll(steps)]);
+  const extras = Object.fromEntries(extraList.filter(Boolean));
+  host.innerHTML = latest.filter(Boolean).map(([id, l]) => cardHtml(state.series[id], l, extras)).join("");
   renderToday(Object.fromEntries(latest.filter(Boolean)));
   for (const slot of host.querySelectorAll("[data-spark]")) {
     const id = slot.dataset.spark;
@@ -280,7 +296,8 @@ async function renderChart() {
     tick: (v, step) => fmtNumber(v, step >= 1 ? 0 : Math.min(decimals, Math.max(1, -Math.floor(Math.log10(step))))),
   };
   // Step series run until today, or until the day a closed series ended.
-  const until = entry.kind === "step" ? (entry.ended ? toTime(entry.ended) : toTime(state.index.data_updated)) : undefined;
+  // A value already published but not yet in force is drawn up to its first day.
+  const until = entry.kind === "step" ? (entry.ended ? toTime(entry.ended) : Math.max(toTime(state.index.data_updated), times[times.length - 1])) : undefined;
   drawChart(host, { times, values, dates, format, step: entry.kind === "step", until });
   const name = entry.name[state.lang];
   host.setAttribute("aria-label", t("chart_label")(name, fmtValue(entry, values[values.length - 1]), fmtDate(dates[dates.length - 1])));
