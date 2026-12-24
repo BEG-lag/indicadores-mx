@@ -11590,6 +11590,22 @@
     {"date":"2026-12-22","value":"8.987205","dof":{"date":"2026-12-10","note":5807260},"checked":true},
     {"date":"2026-12-23","value":"8.987739","dof":{"date":"2026-12-10","note":5807260},"checked":true},
     {"date":"2026-12-24","value":"8.988273","dof":{"date":"2026-12-10","note":5807260},"checked":true},
-    {"date":"2026-12-25","value":"8.988807","dof":{"date":"2026-12-10","note":5807260},"checked":true}
+    {"date":"2026-12-25","value":"8.988807","dof":{"date":"2026-12-10","note":5807260},"checked":true},
+    {"date":"2026-12-26","value":"8.994510","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2026-12-27","value":"9.000216","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2026-12-28","value":"9.005926","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2026-12-29","value":"9.011640","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2026-12-30","value":"9.017358","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2026-12-31","value":"9.023079","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2027-01-01","value":"9.028803","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2027-01-02","value":"9.034531","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2027-01-03","value":"9.040263","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2027-01-04","value":"9.045999","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2027-01-05","value":"9.051738","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2027-01-06","value":"9.057481","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2027-01-07","value":"9.063227","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2027-01-08","value":"9.068977","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2027-01-09","value":"9.074731","dof":{"date":"2026-12-24","note":5808933},"checked":true},
+    {"date":"2027-01-10","value":"9.080489","dof":{"date":"2026-12-24","note":5808933},"checked":true}
   ]
 }
